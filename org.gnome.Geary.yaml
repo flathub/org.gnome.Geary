@@ -112,6 +112,8 @@ modules:
   # Geary dependency
   - name: gspell
     buildsystem: meson
+    cleanup:
+      - /bin
     sources:
       - type: archive
         url: https://download.gnome.org/sources/gspell/1.14/gspell-1.14.6.tar.xz
@@ -119,9 +121,6 @@ modules:
         x-checker-data:
           type: gnome
           name: gspell
-    cleanup:
-      - /bin
-      - /share
 
   # EDS dependency
   - name: libical
@@ -135,6 +134,8 @@ modules:
       - -DICAL_GLIB=true
       - -DICAL_GLIB_VAPI=true
       - -DLIBICAL_JAVA_BINDINGS=False
+    cleanup:
+      - /lib/cmake
     sources:
       - type: archive
         url: https://github.com/libical/libical/releases/download/v4.0.8/libical-4.0.8.tar.gz
@@ -143,11 +144,39 @@ modules:
           type: anitya
           project-id: 1637
           url-template: https://github.com/libical/libical/releases/download/v$version/libical-$version.tar.gz
-    cleanup:
-      - /lib/cmake
+
 
   # EDS and sound-theme-freedesktop dependency
   - shared-modules/intltool/intltool-0.51.json
+
+  # Geary dependency. The runtime no longer provides this module.
+  # This module must be compiled before the evolution-data-server.
+  - name: gcr
+    buildsystem: meson
+    config-opts:
+      - -Dgtk_doc=false
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/gcr/3.41/gcr-3.41.2.tar.xz
+        sha256: bad10f3c553a0e1854649ab59c5b2434da22ca1a54ae6138f1f53961567e1ab7
+        x-checker-data:
+          type: gnome
+          name: gcr
+          versions:
+            <: '3.90'
+
+  # Geary dependency. The runtime no longer provides this module.
+  - name: libhandy
+    buildsystem: meson
+    config-opts:
+      - -Dglade_catalog=disabled
+      - -Dvapi=true
+      - -Dtests=false
+      - -Dexamples=false
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/libhandy/1.8/libhandy-1.8.3.tar.xz
+        sha256: 05b497229073ff557f10b326e074c5066f8743a302d4820ab97bcb5cd2dab087
 
   # Geary dependency
   - name: evolution-data-server
@@ -166,6 +195,11 @@ modules:
       - -DENABLE_WEATHER=OFF
       - -DWITH_LIBDB=OFF
       - -DWITH_OPENLDAP=OFF
+    cleanup:
+      - /lib/cmake
+      - /lib/evolution-data-server/*-backends
+      - /libexec
+      - /share/dbus-1/services
     sources:
       - type: archive
         url: https://download.gnome.org/sources/evolution-data-server/3.62/evolution-data-server-3.62.2.tar.xz
@@ -173,11 +207,6 @@ modules:
         x-checker-data:
           type: gnome
           name: evolution-data-server
-    cleanup:
-      - /lib/cmake
-      - /lib/evolution-data-server/*-backends
-      - /libexec
-      - /share/dbus-1/services
 
   # Geary dependency
   - name: folks
@@ -187,6 +216,8 @@ modules:
       - -Dbluez_backend=false
       - -Dinspect_tool=false
       - -Dimport_tool=false
+    cleanup:
+      - /bin
     sources:
       - type: archive
         url: https://download.gnome.org/sources/folks/0.15/folks-0.15.12.tar.xz
@@ -194,8 +225,6 @@ modules:
         x-checker-data:
           type: gnome
           name: folks
-    cleanup:
-      - /bin
 
   # GSound dependency
   - shared-modules/libcanberra/libcanberra.json
@@ -249,6 +278,12 @@ modules:
   # Geary dependency
   - name: snowball
     buildsystem: simple
+    build-commands:
+      - make -j$FLATPAK_BUILDER_N_JOBS
+      - install -Dm644 include/libstemmer.h /app/include/libstemmer.h
+      - install -Dm644 libstemmer.so.0 /app/lib/libstemmer.so.0.0.0
+      - ln -s libstemmer.so.0.0.0 /app/lib/libstemmer.so.0
+      - ln -s libstemmer.so.0 /app/lib/libstemmer.so
     sources:
       - type: archive
         url: https://github.com/snowballstem/snowball/archive/refs/tags/v3.2.0.tar.gz
@@ -258,15 +293,7 @@ modules:
           project-id: 230535
           url-template: https://github.com/snowballstem/snowball/archive/refs/tags/v$version.tar.gz
       - type: patch
-        paths:
-          - patches/0001-Make-libstemmer-a-shared-library.patch
-    build-commands:
-      - make -j$FLATPAK_BUILDER_N_JOBS
-      - install -Dm644 include/libstemmer.h /app/include/libstemmer.h
-      - install -Dm644 libstemmer.so.0 /app/lib/libstemmer.so.0.0.0
-      - ln -s libstemmer.so.0.0.0 /app/lib/libstemmer.so.0
-      - ln -s libstemmer.so.0 /app/lib/libstemmer.so
-
+        path: patches/0001-Make-libstemmer-a-shared-library.patch
 
   # Geary dependency
   - name: sound-theme-freedesktop
@@ -278,20 +305,6 @@ modules:
           type: anitya
           project-id: 10152
           url-template: http://people.freedesktop.org/~mccann/dist/sound-theme-freedesktop-$version.tar.bz2
-
-  - name: gcr
-    buildsystem: meson
-    config-opts:
-      - -Dgtk_doc=false
-      - -Dintrospection=false
-      - -Dvapi=false
-    sources:
-      - type: archive
-        url: https://download.gnome.org/sources/gcr/4.4/gcr-4.4.1.tar.xz
-        sha256: c4442c15d4330f17a1f5194df08c576877af68412ab2521446a93bd5e24c931b
-        x-checker-data:
-          type: gnome
-          name: gcr
 
   - name: geary
     buildsystem: meson
