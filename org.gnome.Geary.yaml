@@ -254,15 +254,20 @@ modules:
   # Geary dependency
   - name: libpeas
     buildsystem: meson
+    config-opts:
+      - -Dgtk_doc=false
+      - -Dintrospection=true
+      - -Dvapi=true
+      - -Dlua51=false
+      - -Dgjs=false
+      - -Dpython3=false
     sources:
       - type: archive
-        url: https://download.gnome.org/sources/libpeas/1.36/libpeas-1.36.0.tar.xz
-        sha256: 297cb9c2cccd8e8617623d1a3e8415b4530b8e5a893e3527bbfd1edd13237b4c
+        url: https://download.gnome.org/sources/libpeas/2.0/libpeas-2.0.7.tar.xz
+        sha256: 1e9a9d69761d2109eff5b7c11d8c96b4867ccfaca2b921eded49401192769ec9
         x-checker-data:
           type: gnome
           name: libpeas
-          versions:
-            <: '1.37'
 
   # Geary dependency
   - name: libytnef
@@ -312,12 +317,8 @@ modules:
       - -Dprofile=release
     sources:
       - type: archive
-        url: https://download.gnome.org/sources/geary/46/geary-46.0.tar.xz
-        sha256: afad151302817ddf098b5e416e7ac7f2d5eea567a3b80bb90bd3c62afd13b9a1
+        url: https://download.gnome.org/sources/geary/51/geary-51.0.tar.xz
+        sha256: 22ddd403076b1b8065b509e4346046a17572b46fbf6df6eea5b78b4c6a3d6eb3
         x-checker-data:
           type: gnome
           name: geary
-      - type: patch
-        paths:
-          - patches/geary-remove-appstream-glib.patch
-          - patches/metadatafix.patch
