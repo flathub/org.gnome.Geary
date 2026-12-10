@@ -138,8 +138,8 @@ modules:
       - /lib/cmake
     sources:
       - type: archive
-        url: https://github.com/libical/libical/releases/download/v4.0.8/libical-4.0.8.tar.gz
-        sha256: cd486bb3ece8256c34f1a236e174992c66ecb46b592a65f3f55d24d49eb66a5d
+        url: https://github.com/libical/libical/releases/download/v4.0.9/libical-4.0.9.tar.gz
+        sha256: 7f3769bc420694630b81bd0a49a7031efabaca78d6b797afd276ab8f045b1e58
         x-checker-data:
           type: anitya
           project-id: 1637
@@ -244,8 +244,8 @@ modules:
   - name: gmime
     sources:
       - type: archive
-        url: https://github.com/jstedfast/gmime/releases/download/3.2.15/gmime-3.2.15.tar.xz
-        sha256: 84cd2a481a27970ec39b5c95f72db026722904a2ccf3fdbd57b280cf2d02b5c4
+        url: https://github.com/jstedfast/gmime/releases/download/3.2.16/gmime-3.2.16.tar.xz
+        sha256: c633b79e4375f274ae4dfb19a7c7a1a8d687ebd502de39ee3521052068195342
         x-checker-data:
           type: anitya
           project-id: 13124
@@ -263,8 +263,8 @@ modules:
       - -Dpython3=false
     sources:
       - type: archive
-        url: https://download.gnome.org/sources/libpeas/2.0/libpeas-2.0.7.tar.xz
-        sha256: 1e9a9d69761d2109eff5b7c11d8c96b4867ccfaca2b921eded49401192769ec9
+        url: https://download.gnome.org/sources/libpeas/2.2/libpeas-2.2.1.tar.xz
+        sha256: 589eca89b437006edf3755478df037c740a2a84cfa5d202dbad6095e828e2488
         x-checker-data:
           type: gnome
           name: libpeas
@@ -291,8 +291,8 @@ modules:
       - ln -s libstemmer.so.0 /app/lib/libstemmer.so
     sources:
       - type: archive
-        url: https://github.com/snowballstem/snowball/archive/refs/tags/v3.2.0.tar.gz
-        sha256: c33aea097734daae5c445efe6e399cb078f66325b40d54791df577ffaa53c2d7
+        url: https://github.com/snowballstem/snowball/archive/refs/tags/v3.2.1.tar.gz
+        sha256: 78f19c30ce2a3c571db1a475dadfb341ac4fd9addafc411da88db94463b665c4
         x-checker-data:
           type: anitya
           project-id: 230535
